@@ -76,4 +76,28 @@ class CalculatorTest {
     void divideZeroNumerator() {
         assertEquals(0, calc.divide(0, 5));
     }
+
+    @Test
+    @DisplayName("percentOf: энгийн хувь")
+    void percentOfBasic() {
+        assertEquals(25.0, calc.percentOf(1, 4), 0.001);
+    }
+
+    @Test
+    @DisplayName("percentOf: хуваарь тэг")
+    void percentOfZeroDenominator() {
+        assertEquals(0.0, calc.percentOf(10, 0), 0.001);
+    }
+
+    @Test
+    @DisplayName("percentOf: хүртвэр тэг")
+    void percentOfZeroNumerator() {
+        assertEquals(0.0, calc.percentOf(0, 5), 0.001);
+    }
+
+    @Test
+    @DisplayName("percentOf: бутархай үр дүн")
+    void percentOfFractionalResult() {
+        assertEquals(12.5, calc.percentOf(1, 8), 0.001);
+    }
 }
